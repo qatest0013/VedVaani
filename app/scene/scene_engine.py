@@ -1,24 +1,36 @@
 import json
+from pathlib import Path
 
-from ai.ollama_client import ask_ai
+from app.ai.ollama_client import ask_ollama
+
+PROMPT_FILE = Path("prompts/scene_prompt.txt")
 
 
 def generate_scenes(script: str):
-    prompt = f"""
-Convert the following script into scenes.
+    """Generate structured scenes from a narration script."""
 
-Rules:
-- Return ONLY valid JSON.
-- Each scene should have:
-  - scene
-  - narration
-  - image_prompt
+    template = PROMPT_FILE.read_text(encoding="utf-8")
 
-Script:
+    prompt = f"{template}\n\nNarration:\n{script}"
 
-{script}
+    response = ask_ollama(prompt)
+
+    try:
+        return json.loads(response)
+    except json.JSONDecodeError:
+        raise RuntimeError(
+            f"Ollama returned invalid JSON:\n\n{response}"
+        )
+
+
+if __name__ == "__main__":
+
+    script = """
+Lord Shiva sat in deep meditation on Mount Kailash.
+The gods watched in silence.
+The holy river Ganga descended from heaven.
 """
 
-    response = ask_ai(prompt)
+    scenes = generate_scenes(script)
 
-    return json.loads(response)
+    print(json.dumps(scenes, indent=4))

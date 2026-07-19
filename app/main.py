@@ -1,44 +1,27 @@
-from core.script_generator import generate_script
-from utils.file_writer import save_script
-from voice.voice_engine import generate_voice
-from utils.audio_writer import save_audio
-from scene.scene_engine import generate_scenes
-from utils.json_writer import save_json
-
-
-DEITY = "Shiva"
-TOPIC = "introduction"
+from app.core.script_generator import generate_script
+from app.scene.scene_engine import generate_scenes
+from app.image.image_engine import generate_image
 
 
 def main():
-    # Generate script
-    print("Generating script...")
-    script = generate_script(DEITY, TOPIC)
 
-    # Generate scenes
-    print("Generating scenes...")
+    script = generate_script(
+        deity="Shiva",
+        topic="introduction"
+    )
+
+    print("\n===== SCRIPT =====\n")
+    print(script)
+
     scenes = generate_scenes(script)
-    scene_path = save_json(DEITY, TOPIC, scenes)
 
-    print("\nGenerated Scenes:")
-    print(scenes)
+    print(f"\nGenerating {len(scenes)} images...\n")
 
-    # Save script
-    script_path = save_script(DEITY, script)
+    for scene in scenes:
 
-    # Generate voice
-    print("Generating voice...")
-    audio = generate_voice(script)
+        image = generate_image(scene["image_prompt"])
 
-    # Save voice
-    audio_path = save_audio(DEITY, audio)
-
-    print("\n===================================")
-    print("Ved Vaani completed successfully!")
-    print("===================================")
-    print(f"Script saved: {script_path}")
-    print(f"Audio saved : {audio_path}")
-    print(f"Scenes saved: {scene_path}")
+        print(f"✓ Scene {scene['scene']} -> {image}")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 from ollama import chat
 
 
-def ask_ai(prompt: str) -> str:
+def ask_ollama(prompt: str) -> str:
     response = chat(
         model="qwen3:8b",
         messages=[
@@ -13,3 +13,7 @@ def ask_ai(prompt: str) -> str:
     )
 
     return response["message"]["content"]
+
+
+# Backward compatibility
+ask_ai = ask_ollama
