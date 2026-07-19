@@ -30,3 +30,20 @@ NODE_IDS = {
     "PROMPT": "41",
     "SAMPLER": "31",
 }
+
+# ---------------------------------
+# Development
+# ---------------------------------
+
+DEVELOPMENT_MODE = True
+
+# Number of scenes to generate while testing
+MAX_SCENES = 2
+
+# ---------------------------------
+# Video
+# ---------------------------------
+
+VIDEO_WIDTH = 1080
+VIDEO_HEIGHT = 1920
+FPS = 24
