@@ -1,15 +1,13 @@
 from app.core.script_generator import generate_script
+from app.models.generation_request import GenerationRequest
 
 
-def get_script():
+def get_script(request: GenerationRequest):
     """
-    Generate script using the existing Knowledge Mode.
+    Generate a script using Knowledge Mode.
     """
-
-    deity = "Shiva"
-    topic = "introduction"
 
     return generate_script(
-        deity=deity,
-        topic=topic
+        deity=request.deity,
+        topic=request.topic
     )

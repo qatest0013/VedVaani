@@ -5,7 +5,8 @@ from config.settings import (
     MAX_SCENES,
 )
 
-from app.core.script_generator import generate_script
+from app.models.generation_request import GenerationRequest
+from app.input.input_controller import get_script
 from app.scene.scene_engine import generate_scenes
 from app.image.image_engine import generate_image
 from app.engines.chatterbox_engine import generate_voice
@@ -15,15 +16,19 @@ from app.engines.final_video_engine import merge_videos
 
 def main():
 
-    deity = "Shiva"
-    topic = "introduction"
+    request = GenerationRequest(
+        mode="prompt",
+        prompt="""
+Create a 60-second YouTube Short in Hindi explaining
+why Lord Shiva is called Neelkanth.
+The narration should be devotional, engaging,
+and suitable for YouTube Shorts.
+"""
+    )
 
     print("\n========== SCRIPT GENERATION ==========\n")
 
-    script = generate_script(
-        deity=deity,
-        topic=topic
-    )
+    script = get_script(request)
 
     print(script)
 
@@ -51,18 +56,15 @@ def main():
 
         print(f"Processing Scene {scene['scene']}...")
 
-        # Generate Image
         image = generate_image(
             scene["image_prompt"]
         )
 
-        # Generate Audio
         audio = generate_voice(
             text=scene["narration"],
             filename=f"scene_{scene['scene']:03d}"
         )
 
-        # Generate Video
         output_video = video_dir / f"scene_{scene['scene']:03d}.mp4"
 
         video = generate_video(
