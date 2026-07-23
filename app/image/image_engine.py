@@ -24,10 +24,10 @@ def load_workflow():
 def set_prompt(workflow, prompt):
     """Inject the prompt and generate a random seed."""
 
-    workflow[NODE_IDS["PROMPT"]]["inputs"]["clip_l"] = prompt
-    workflow[NODE_IDS["PROMPT"]]["inputs"]["t5xxl"] = prompt
+    workflow[NODE_IDS["FLUX_TEXT_ENCODER"]]["inputs"]["clip_l"] = prompt
+    workflow[NODE_IDS["FLUX_TEXT_ENCODER"]]["inputs"]["t5xxl"] = prompt
 
-    workflow[NODE_IDS["SAMPLER"]]["inputs"]["seed"] = (
+    workflow[NODE_IDS["KSAMPLER"]]["inputs"]["seed"] = (
         uuid.uuid4().int % (2**63)
     )
 
@@ -85,7 +85,10 @@ def copy_image(filename):
 
     source = COMFYUI_OUTPUT_DIR / filename
 
-    IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    IMAGE_DIR.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
     destination = IMAGE_DIR / filename
 

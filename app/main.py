@@ -18,13 +18,15 @@ def main():
 
     request = GenerationRequest(
         mode="prompt",
-        prompt="""
-Create a 60-second YouTube Short in Hindi explaining
-why Lord Shiva is called Neelkanth.
-The narration should be devotional, engaging,
-and suitable for YouTube Shorts.
-"""
+        prompt="Why is Lord Shiva called Neelkanth?"
     )
+
+    # Uncomment to use Knowledge Mode
+    # request = GenerationRequest(
+    #     mode="knowledge",
+    #     deity="Shiva",
+    #     topic="introduction"
+    # )
 
     print("\n========== SCRIPT GENERATION ==========\n")
 
@@ -42,8 +44,8 @@ and suitable for YouTube Shorts.
         print(
             f"Development Mode: Processing {len(scenes)} of {total_scenes} scenes.\n"
         )
-    else:
-        print(f"Processing all {total_scenes} scenes.\n")
+
+    print(f"Processing {len(scenes)} scenes.\n")
 
     print("\n========== IMAGE + AUDIO + VIDEO GENERATION ==========\n")
 

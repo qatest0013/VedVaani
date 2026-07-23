@@ -1,18 +1,16 @@
 from pathlib import Path
 import subprocess
 
-from config.settings import ASSETS_DIR
+from config.settings import (
+    AUDIO_DIR,
+    CHATTERBOX_PYTHON,
+    CHATTERBOX_SCRIPT,
+)
 
-# --------------------------------------------------------------------
-# Configuration
-# --------------------------------------------------------------------
-
-CHATTERBOX_ROOT = Path(r"C:\AI\Chatterbox")
-CHATTERBOX_PYTHON = CHATTERBOX_ROOT / ".venv" / "Scripts" / "python.exe"
-CHATTERBOX_SCRIPT = CHATTERBOX_ROOT / "generate_voice.py"
-
-AUDIO_DIR = ASSETS_DIR / "audio"
-AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+AUDIO_DIR.mkdir(
+    parents=True,
+    exist_ok=True,
+)
 
 
 def generate_voice(
